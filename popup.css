@@ -1532,6 +1532,11 @@ body {
   width: 100%;
 }
 
+.add-button-wrapper {
+  position: relative;
+  margin-right: 20px;
+}
+
 .add-button {
   display: flex;
   gap: var(--space-s);
@@ -1544,7 +1549,7 @@ body {
   cursor: pointer;
   border-radius: var(--radius-xs);
   transition: background-color 0.2s;
-  margin-right: 20px;
+  margin-right: 0;
 }
 
 .add-button:hover {
@@ -1564,6 +1569,99 @@ body {
   line-height: 15px;
   color: var(--button-primary-borderless-enabled);
   white-space: nowrap;
+}
+
+.add-item-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: 312px;
+  background: #ffffff;
+  border: 1px solid #e3e8ee;
+  border-radius: 12px;
+  box-shadow: 0 16px 28px rgba(10, 17, 29, 0.18);
+  padding: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1200;
+}
+
+.add-item-menu.show {
+  display: flex;
+}
+
+.add-item-menu-row {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.add-item-menu-row:hover,
+.add-item-menu-row:focus-visible {
+  background: #f5f8fb;
+}
+
+.add-item-menu-label {
+  font-family: var(--font-family-proxima-nova);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 18px;
+  color: #1f2f4d;
+}
+
+.add-item-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.add-item-icon-img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.add-item-icon-account { background: #334d5b; }
+.add-item-icon-secret { background: #5c3b7a; }
+.add-item-icon-collection { background: #006a8f; }
+.add-item-icon-wifi { background: #6f3c33; }
+.add-item-icon-ssh { background: #6b6f2f; }
+.add-item-icon-database { background: #b9c0c8; }
+.add-item-icon-server { background: #2b7640; }
+.add-item-icon-software { background: #0a7394; }
+.add-item-icon-custom { background: #666a72; }
+
+.add-item-menu-divider {
+  height: 1px;
+  background: #e3e8ee;
+  margin: 6px 0 2px 0;
+}
+
+.add-item-menu-import .add-item-menu-label {
+  color: #2698bf;
+}
+
+.add-item-icon-import {
+  background: transparent;
+  border: 1px solid #d0e8f2;
+}
+
+.add-item-icon-import .add-item-icon-img {
+  filter: none;
 }
 
 /* Scrollbar Styling */

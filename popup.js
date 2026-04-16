@@ -548,14 +548,8 @@ function initializeMainView() {
   // Sort button functionality
   initializeSortDropdown();
 
-  // Add button functionality
-  const addButton = document.getElementById('addButton');
-  if (addButton) {
-    addButton.addEventListener('click', function() {
-      // TODO: Open add new item dialog
-      console.log('Add new item clicked');
-    });
-  }
+  // Add new item dropdown functionality
+  initializeAddItemDropdown();
 
   // Organize accounts by current website
   organizeAccountsByWebsite().then(() => {
@@ -664,6 +658,53 @@ function initializeVaultDropdown() {
   });
 
   setSelectedVault(currentVault);
+}
+
+function initializeAddItemDropdown() {
+  const addButton = document.getElementById('addButton');
+  const addItemMenu = document.getElementById('addItemMenu');
+  const addButtonWrapper = document.getElementById('addButtonWrapper');
+  if (!addButton || !addItemMenu || !addButtonWrapper) return;
+
+  const closeMenu = () => {
+    addItemMenu.classList.remove('show');
+    addButton.setAttribute('aria-expanded', 'false');
+  };
+
+  const openMenu = () => {
+    addItemMenu.classList.add('show');
+    addButton.setAttribute('aria-expanded', 'true');
+  };
+
+  addButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (addItemMenu.classList.contains('show')) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  addItemMenu.querySelectorAll('.add-item-menu-row').forEach((row) => {
+    row.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const type = row.dataset.itemType || 'unknown';
+      closeMenu();
+      // Placeholder action until backend flow is connected.
+      console.log(`Add new item type selected: ${type}`);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!addButtonWrapper.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
 }
 
 // Initialize filter dropdown functionality

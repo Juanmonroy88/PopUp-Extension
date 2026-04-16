@@ -3623,13 +3623,59 @@
 
     <!-- Footer -->
     <div class="footer">
-      <button class="add-button" id="addButton">
-        <svg class="add-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="10" cy="10" r="9" stroke="#2698bf" stroke-width="1.5"/>
-          <path d="M10 6V14M6 10H14" stroke="#2698bf" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span class="add-button-text">Add new item</span>
-      </button>
+      <div class="add-button-wrapper" id="addButtonWrapper">
+        <button class="add-button" id="addButton" aria-haspopup="menu" aria-expanded="false" aria-controls="addItemMenu">
+          <svg class="add-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="9" stroke="#2698bf" stroke-width="1.5"/>
+            <path d="M10 6V14M6 10H14" stroke="#2698bf" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="add-button-text">Add new item</span>
+        </button>
+
+        <div class="add-item-menu" id="addItemMenu" role="menu" aria-label="Add new item types">
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="account">
+            <span class="add-item-icon-box add-item-icon-account"><img src="assets/vault-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">Account</span>
+          </button>
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="secret">
+            <span class="add-item-icon-box add-item-icon-secret"><img src="assets/secret-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">Secret</span>
+          </button>
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="collection">
+            <span class="add-item-icon-box add-item-icon-collection"><img src="assets/folders-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">Collection</span>
+          </button>
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="wifi">
+            <span class="add-item-icon-box add-item-icon-wifi"><img src="assets/settings-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">WiFi</span>
+          </button>
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="ssh-keys">
+            <span class="add-item-icon-box add-item-icon-ssh"><img src="assets/secret-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">SSH Keys</span>
+          </button>
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="database">
+            <span class="add-item-icon-box add-item-icon-database"><img src="assets/sort-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">Database</span>
+          </button>
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="server">
+            <span class="add-item-icon-box add-item-icon-server"><img src="assets/extension-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">Server</span>
+          </button>
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="software-license">
+            <span class="add-item-icon-box add-item-icon-software"><img src="assets/inline-settings-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">Software license</span>
+          </button>
+          <button type="button" class="add-item-menu-row" role="menuitem" data-item-type="custom-item">
+            <span class="add-item-icon-box add-item-icon-custom"><img src="assets/overflow-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">Custom item</span>
+          </button>
+          <div class="add-item-menu-divider"></div>
+          <button type="button" class="add-item-menu-row add-item-menu-import" role="menuitem" data-item-type="import-password-manager">
+            <span class="add-item-icon-box add-item-icon-import"><img src="assets/import-password-manager-icon.svg" alt="" class="add-item-icon-img"></span>
+            <span class="add-item-menu-label">Import from password manager</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Dropdown Menu -->
